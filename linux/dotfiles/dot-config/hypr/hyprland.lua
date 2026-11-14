@@ -23,57 +23,6 @@ hl.env("HYPRCURSOR_SIZE", "24")
 -- out, so they are intentionally not enabled here.
 
 ----------------
--- MONITORS
-----------------
--- These are taken from hyprmoncfg-monitors.conf. The generated monitor
--- configuration was loaded last in the old setup, so its monitor layout
--- takes precedence over the older connector-name entries in hyprland.conf.
-hl.monitor({
-	output = "desc:Dell Inc. DELL P2719H FS2ZC83",
-	mode = "1920x1080@60.00",
-	position = "2760x0",
-	scale = 1,
-	vrr = 0,
-	sdr_min_luminance = 0.2,
-	sdr_max_luminance = 80,
-})
-
-hl.monitor({
-	output = "desc:GWD ARZOPA 000000000000",
-	mode = "1920x1080@60.00",
-	position = "2760x1080",
-	scale = 1,
-	vrr = 0,
-	sdr_min_luminance = 0.2,
-	sdr_max_luminance = 80,
-})
-
-hl.monitor({
-	output = "desc:Najing CEC Panda FPD Technology CO. ltd 0x0036",
-	mode = "1920x1080@120.03",
-	position = "840x0",
-	scale = 1,
-	vrr = 0,
-	sdr_min_luminance = 0.2,
-	sdr_max_luminance = 80,
-})
-
--- Workspace-to-monitor assignments from hyprmoncfg-monitors.conf.
-local dell = "desc:Dell Inc. DELL P2719H FS2ZC83"
-local arzopa = "desc:GWD ARZOPA 000000000000"
-local laptop = "desc:Najing CEC Panda FPD Technology CO. ltd 0x0036"
-
-for _, workspace in ipairs({ 1, 2, 3, 4 }) do
-	hl.workspace_rule({ workspace = tostring(workspace), monitor = dell })
-end
-
-for _, workspace in ipairs({ 5, 6 }) do
-	hl.workspace_rule({ workspace = tostring(workspace), monitor = arzopa })
-end
-
-hl.workspace_rule({ workspace = "7", monitor = laptop })
-
-----------------
 -- AUTOSTART
 ----------------
 hl.on("hyprland.start", function()
@@ -348,4 +297,14 @@ for index, titlePattern in ipairs({ "Open File.*", "Open Files", "All Files" }) 
 		match = { title = titlePattern },
 		float = true,
 	})
+end
+
+-- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
+do
+	local path = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/hypr/hyprmoncfg-monitors.lua"
+	local file = io.open(path, "r")
+	if file then
+		file:close()
+		dofile(path)
+	end
 end
