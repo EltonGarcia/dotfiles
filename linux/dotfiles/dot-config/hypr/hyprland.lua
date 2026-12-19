@@ -162,7 +162,7 @@ hl.bind("SHIFT + PRINT", hl.dsp.exec_cmd("hyprshot -m region"))
 hl.bind("SUPER + CTRL + L", hl.dsp.exec_cmd("hyprlock"))
 
 -- Move active workspace among monitors
-hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("hyprctl dispatch movecurrentworkspacetomonitor +1"))
+hl.bind("SUPER + SHIFT + P", hl.dsp.workspace.move({ monitor = "+1" }))
 
 -- Monitor troubleshooting scripts
 hl.bind("SUPER + F3", hl.dsp.exec_cmd(scripts .. "/monitor/screens-troubleshoot.sh"), { locked = true })
@@ -299,7 +299,6 @@ for index, titlePattern in ipairs({ "Open File.*", "Open Files", "All Files" }) 
 	})
 end
 
--- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
 do
 	local path = (os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config") .. "/hypr/hyprmoncfg-monitors.lua"
 	local file = io.open(path, "r")
@@ -308,3 +307,6 @@ do
 		dofile(path)
 	end
 end
+
+-- Added by hyprmoncfg: its generated monitor rules load last, so nothing before this can override the applied layout.
+do local path = os.getenv("HOME") .. "/.config/hypr/hyprmoncfg-monitors.lua"; local file = io.open(path, "r"); if file then file:close(); dofile(path) end end

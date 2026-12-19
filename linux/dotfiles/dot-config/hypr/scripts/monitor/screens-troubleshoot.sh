@@ -1,14 +1,9 @@
 #!/usr/bin/env bash
 
-hyprctl --batch "keyword monitor HDMI-A-1, disable; keyword monitor DP-1, disable"
+hyprmoncfg apply default --confirm-timeout 0
 
-# wait 2 seconds
-sleep 2
-
-hyprctl reload
-
-#hyprctl keyword monitor HDMI-A-1, disable
-#hyprctl keyword monitor DP-1, disable
-
-#hyprctl keyword monitor HDMI-A-1, 1920x1080, 1920x1080, 1
-#hyprctl keyword monitor DP-1, 1920x1080, 1920x20, 1
+##hyprctl --batch "keyword monitor HDMI-A-1, disable; keyword monitor DP-1, disable"
+#hyprctl eval 'hl.monitor({ output = "HDMI-A-1", disabled = true }); hl.monitor({ output = "DP-1", disabled = true })'
+## wait 2 seconds
+#sleep 2
+#hyprctl reload
